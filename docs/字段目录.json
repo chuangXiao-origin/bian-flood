@@ -1,0 +1,1339 @@
+{
+  "app_user": {
+    "title": "本机普通用户",
+    "cols": [
+      [
+        "id",
+        "integer",
+        "否",
+        "—",
+        "账号编号"
+      ],
+      [
+        "username",
+        "character varying(32)",
+        "否",
+        "—",
+        "账号"
+      ],
+      [
+        "username_key",
+        "character varying(32)",
+        "否",
+        "—",
+        "不区分大小写的唯一键"
+      ],
+      [
+        "password_hash",
+        "text",
+        "否",
+        "—",
+        "加盐密码摘要"
+      ],
+      [
+        "enabled",
+        "boolean",
+        "否",
+        "true",
+        "是否启用"
+      ],
+      [
+        "created_at",
+        "timestamp with time zone",
+        "否",
+        "now()",
+        "创建时间"
+      ],
+      [
+        "revision",
+        "integer",
+        "否",
+        "1",
+        "会话与编辑版本"
+      ]
+    ],
+    "constraints": [
+      [
+        "app_user_pkey",
+        "PRIMARY KEY (id)"
+      ],
+      [
+        "app_user_username_key_key",
+        "UNIQUE (username_key)"
+      ]
+    ]
+  },
+  "study_area": {
+    "title": "教学研究窗口",
+    "cols": [
+      [
+        "id",
+        "smallint",
+        "否",
+        "—",
+        "编号"
+      ],
+      [
+        "name",
+        "text",
+        "否",
+        "—",
+        "片区名称"
+      ],
+      [
+        "geom",
+        "geometry(Polygon,32650)",
+        "否",
+        "—",
+        "窗口面"
+      ]
+    ],
+    "constraints": [
+      [
+        "study_area_geom_check",
+        "CHECK (st_isvalid(geom))"
+      ],
+      [
+        "study_area_id_check",
+        "CHECK ((id = 1))"
+      ],
+      [
+        "study_area_pkey",
+        "PRIMARY KEY (id)"
+      ]
+    ]
+  },
+  "backdrop": {
+    "title": "底图及常年水面",
+    "cols": [
+      [
+        "osm_key",
+        "text",
+        "否",
+        "—",
+        "来源键"
+      ],
+      [
+        "name",
+        "text",
+        "否",
+        "—",
+        "原地名"
+      ],
+      [
+        "kind",
+        "text",
+        "否",
+        "—",
+        "符号类别"
+      ],
+      [
+        "geom",
+        "geometry(Geometry,32650)",
+        "否",
+        "—",
+        "背景线或面"
+      ]
+    ],
+    "constraints": [
+      [
+        "backdrop_geom_check",
+        "CHECK (st_isvalid(geom))"
+      ],
+      [
+        "backdrop_pkey",
+        "PRIMARY KEY (osm_key)"
+      ]
+    ]
+  },
+  "poi": {
+    "title": "地名和设施代表点",
+    "cols": [
+      [
+        "osm_key",
+        "text",
+        "否",
+        "—",
+        "来源键"
+      ],
+      [
+        "name",
+        "text",
+        "否",
+        "—",
+        "名称"
+      ],
+      [
+        "kind",
+        "text",
+        "否",
+        "—",
+        "分类"
+      ],
+      [
+        "geom",
+        "geometry(Point,32650)",
+        "否",
+        "—",
+        "代表位置"
+      ]
+    ],
+    "constraints": [
+      [
+        "poi_pkey",
+        "PRIMARY KEY (osm_key)"
+      ]
+    ]
+  },
+  "vertex": {
+    "title": "步行路网节点",
+    "cols": [
+      [
+        "id",
+        "bigint",
+        "否",
+        "—",
+        "OSM 节点号"
+      ],
+      [
+        "geom",
+        "geometry(Point,32650)",
+        "否",
+        "—",
+        "节点位置"
+      ]
+    ],
+    "constraints": [
+      [
+        "vertex_pkey",
+        "PRIMARY KEY (id)"
+      ]
+    ]
+  },
+  "edge": {
+    "title": "步行路网原子边",
+    "cols": [
+      [
+        "id",
+        "integer",
+        "否",
+        "nextval('edge_id_seq'::regclass)",
+        "边号"
+      ],
+      [
+        "way_id",
+        "bigint",
+        "否",
+        "—",
+        "原始道路线号"
+      ],
+      [
+        "source",
+        "bigint",
+        "否",
+        "—",
+        "起点号"
+      ],
+      [
+        "target",
+        "bigint",
+        "否",
+        "—",
+        "终点号"
+      ],
+      [
+        "name",
+        "text",
+        "否",
+        "—",
+        "路名"
+      ],
+      [
+        "kind",
+        "text",
+        "否",
+        "—",
+        "道路类别"
+      ],
+      [
+        "geom",
+        "geometry(LineString,32650)",
+        "否",
+        "—",
+        "边几何"
+      ],
+      [
+        "cost",
+        "double precision",
+        "是",
+        "st_length(geom)",
+        "投影长度（米）"
+      ]
+    ],
+    "constraints": [
+      [
+        "edge_check",
+        "CHECK (((source <> target) AND (st_length(geom) > (0)::double precision)))"
+      ],
+      [
+        "edge_source_fkey",
+        "FOREIGN KEY (source) REFERENCES vertex(id)"
+      ],
+      [
+        "edge_target_fkey",
+        "FOREIGN KEY (target) REFERENCES vertex(id)"
+      ],
+      [
+        "edge_pkey",
+        "PRIMARY KEY (id)"
+      ],
+      [
+        "edge_source_target_key",
+        "UNIQUE (source, target)"
+      ]
+    ]
+  },
+  "vehicle_way": {
+    "title": "机动车通行规则",
+    "cols": [
+      [
+        "way_id",
+        "bigint",
+        "否",
+        "—",
+        "OSM 道路号"
+      ],
+      [
+        "direction",
+        "smallint",
+        "否",
+        "—",
+        "方向（0 双向，1 正向，-1 反向）"
+      ],
+      [
+        "width_dm",
+        "smallint",
+        "否",
+        "—",
+        "估算通行宽度（分米）"
+      ]
+    ],
+    "constraints": [
+      [
+        "vehicle_way_direction_check",
+        "CHECK ((direction = ANY (ARRAY['-1'::integer, 0, 1])))"
+      ],
+      [
+        "vehicle_way_width_dm_check",
+        "CHECK ((width_dm > 0))"
+      ],
+      [
+        "vehicle_way_pkey",
+        "PRIMARY KEY (way_id)"
+      ]
+    ]
+  },
+  "terrain": {
+    "title": "节点地表高程",
+    "cols": [
+      [
+        "vertex_id",
+        "bigint",
+        "否",
+        "—",
+        "OSM 节点号"
+      ],
+      [
+        "elevation_m",
+        "numeric(6,1)",
+        "否",
+        "—",
+        "邻近 3×3 栅格中位数（米）"
+      ],
+      [
+        "nearby_m",
+        "numeric(6,1)",
+        "否",
+        "—",
+        "周边约 300 米中位数（米）"
+      ],
+      [
+        "relief_m",
+        "numeric(6,1)",
+        "是",
+        "(elevation_m - nearby_m)",
+        "相对周边高度（米）"
+      ]
+    ],
+    "constraints": [
+      [
+        "terrain_vertex_id_fkey",
+        "FOREIGN KEY (vertex_id) REFERENCES vertex(id)"
+      ],
+      [
+        "terrain_pkey",
+        "PRIMARY KEY (vertex_id)"
+      ]
+    ]
+  },
+  "car_profile": {
+    "title": "车型推演参数",
+    "cols": [
+      [
+        "seats",
+        "smallint",
+        "否",
+        "—",
+        "含驾驶员座位数"
+      ],
+      [
+        "min_dm",
+        "smallint",
+        "否",
+        "—",
+        "最小通行宽度（分米）"
+      ]
+    ],
+    "constraints": [
+      [
+        "car_profile_min_dm_check",
+        "CHECK ((min_dm > 0))"
+      ],
+      [
+        "car_profile_seats_check",
+        "CHECK ((seats > 0))"
+      ],
+      [
+        "car_profile_pkey",
+        "PRIMARY KEY (seats)"
+      ]
+    ]
+  },
+  "parking_lot": {
+    "title": "车辆停车场",
+    "cols": [
+      [
+        "id",
+        "integer",
+        "否",
+        "—",
+        "编号"
+      ],
+      [
+        "osm_way",
+        "bigint",
+        "否",
+        "—",
+        "OSM 源线号"
+      ],
+      [
+        "vertex_id",
+        "bigint",
+        "否",
+        "—",
+        "停车接入节点"
+      ],
+      [
+        "name",
+        "character varying(32)",
+        "否",
+        "—",
+        "推演标签"
+      ],
+      [
+        "spaces",
+        "integer",
+        "否",
+        "—",
+        "总车位"
+      ],
+      [
+        "parked",
+        "integer",
+        "否",
+        "—",
+        "已停车辆"
+      ],
+      [
+        "enabled",
+        "boolean",
+        "否",
+        "true",
+        "开放状态"
+      ],
+      [
+        "revision",
+        "integer",
+        "否",
+        "1",
+        "版本号"
+      ],
+      [
+        "geom",
+        "geometry(MultiPolygon,32650)",
+        "否",
+        "—",
+        "停车范围"
+      ]
+    ],
+    "constraints": [
+      [
+        "parking_lot_check",
+        "CHECK (((parked >= 0) AND (parked <= spaces)))"
+      ],
+      [
+        "parking_lot_geom_check",
+        "CHECK ((st_isvalid(geom) AND (NOT st_isempty(geom))))"
+      ],
+      [
+        "parking_lot_name_check",
+        "CHECK ((length(btrim((name)::text)) > 0))"
+      ],
+      [
+        "parking_lot_revision_check",
+        "CHECK ((revision > 0))"
+      ],
+      [
+        "parking_lot_spaces_check",
+        "CHECK (((spaces >= 0) AND (spaces <= 100000)))"
+      ],
+      [
+        "parking_lot_vertex_id_fkey",
+        "FOREIGN KEY (vertex_id) REFERENCES terrain(vertex_id)"
+      ],
+      [
+        "parking_lot_pkey",
+        "PRIMARY KEY (id)"
+      ],
+      [
+        "parking_lot_name_key",
+        "UNIQUE (name)"
+      ],
+      [
+        "parking_lot_osm_way_key",
+        "UNIQUE (osm_way)"
+      ],
+      [
+        "parking_lot_vertex_id_key",
+        "UNIQUE (vertex_id)"
+      ]
+    ]
+  },
+  "shelter": {
+    "title": "模拟避险点",
+    "cols": [
+      [
+        "id",
+        "integer",
+        "否",
+        "nextval('shelter_id_seq'::regclass)",
+        "点号"
+      ],
+      [
+        "name",
+        "character varying(32)",
+        "否",
+        "—",
+        "唯一名称"
+      ],
+      [
+        "vertex_id",
+        "bigint",
+        "否",
+        "—",
+        "吸附节点号"
+      ],
+      [
+        "capacity",
+        "integer",
+        "否",
+        "—",
+        "总容量（人）"
+      ],
+      [
+        "occupied",
+        "integer",
+        "否",
+        "—",
+        "已用（人）"
+      ],
+      [
+        "enabled",
+        "boolean",
+        "否",
+        "true",
+        "是否开放"
+      ],
+      [
+        "revision",
+        "integer",
+        "否",
+        "1",
+        "乐观锁版本"
+      ],
+      [
+        "spaces",
+        "integer",
+        "否",
+        "0",
+        "总车位（个）"
+      ],
+      [
+        "parked",
+        "integer",
+        "否",
+        "0",
+        "已停车（辆）"
+      ]
+    ],
+    "constraints": [
+      [
+        "shelter_capacity_check",
+        "CHECK (((capacity >= 1) AND (capacity <= 100000)))"
+      ],
+      [
+        "shelter_check",
+        "CHECK (((occupied >= 0) AND (occupied <= capacity)))"
+      ],
+      [
+        "shelter_check1",
+        "CHECK (((parked >= 0) AND (parked <= spaces)))"
+      ],
+      [
+        "shelter_name_check",
+        "CHECK ((length(btrim((name)::text)) > 0))"
+      ],
+      [
+        "shelter_revision_check",
+        "CHECK ((revision > 0))"
+      ],
+      [
+        "shelter_spaces_check",
+        "CHECK (((spaces >= 0) AND (spaces <= 100000)))"
+      ],
+      [
+        "shelter_vertex_id_fkey",
+        "FOREIGN KEY (vertex_id) REFERENCES vertex(id)"
+      ],
+      [
+        "shelter_pkey",
+        "PRIMARY KEY (id)"
+      ],
+      [
+        "shelter_name_key",
+        "UNIQUE (name)"
+      ],
+      [
+        "shelter_vertex_id_key",
+        "UNIQUE (vertex_id)"
+      ]
+    ]
+  },
+  "change_log": {
+    "title": "维护审计快照",
+    "cols": [
+      [
+        "id",
+        "bigint",
+        "否",
+        "nextval('change_log_id_seq'::regclass)",
+        "日志号"
+      ],
+      [
+        "changed_at",
+        "timestamp with time zone",
+        "否",
+        "now()",
+        "操作时间"
+      ],
+      [
+        "action",
+        "text",
+        "否",
+        "—",
+        "操作类型"
+      ],
+      [
+        "before_row",
+        "jsonb",
+        "是",
+        "—",
+        "操作前记录"
+      ],
+      [
+        "after_row",
+        "jsonb",
+        "是",
+        "—",
+        "操作后记录"
+      ],
+      [
+        "entity",
+        "text",
+        "否",
+        "'shelter'::text",
+        "业务对象"
+      ]
+    ],
+    "constraints": [
+      [
+        "change_log_entity_check",
+        "CHECK ((entity = ANY (ARRAY['shelter'::text, 'site'::text, 'parking'::text, 'storm'::text])))"
+      ],
+      [
+        "change_log_pkey",
+        "PRIMARY KEY (id)"
+      ]
+    ]
+  },
+  "scenario": {
+    "title": "降雨情景",
+    "cols": [
+      [
+        "id",
+        "smallint",
+        "否",
+        "—",
+        "情景号"
+      ],
+      [
+        "name",
+        "text",
+        "否",
+        "—",
+        "情景名称"
+      ],
+      [
+        "factor",
+        "numeric(4,2)",
+        "否",
+        "—",
+        "旧版强度系数（归档）"
+      ]
+    ],
+    "constraints": [
+      [
+        "scenario_factor_check",
+        "CHECK ((factor > (0)::numeric))"
+      ],
+      [
+        "scenario_pkey",
+        "PRIMARY KEY (id)"
+      ],
+      [
+        "scenario_name_key",
+        "UNIQUE (name)"
+      ]
+    ]
+  },
+  "hydrograph": {
+    "title": "时间曲线",
+    "cols": [
+      [
+        "minute",
+        "smallint",
+        "否",
+        "—",
+        "降雨后分钟数"
+      ],
+      [
+        "factor",
+        "numeric(4,2)",
+        "否",
+        "—",
+        "旧版时间系数（归档）"
+      ]
+    ],
+    "constraints": [
+      [
+        "hydrograph_factor_check",
+        "CHECK (((factor >= (0)::numeric) AND (factor <= (1)::numeric)))"
+      ],
+      [
+        "hydrograph_minute_check",
+        "CHECK (((minute >= 0) AND (minute <= 180)))"
+      ],
+      [
+        "hydrograph_pkey",
+        "PRIMARY KEY (minute)"
+      ]
+    ]
+  },
+  "site": {
+    "title": "历史积水点（仅旧库保留）",
+    "cols": [
+      [
+        "id",
+        "integer",
+        "否",
+        "nextval('site_id_seq'::regclass)",
+        "点号"
+      ],
+      [
+        "name",
+        "text",
+        "否",
+        "—",
+        "模拟位置名"
+      ],
+      [
+        "peak_cm",
+        "smallint",
+        "否",
+        "—",
+        "基准峰深（厘米）"
+      ],
+      [
+        "radius_x",
+        "smallint",
+        "否",
+        "—",
+        "长半轴（米）"
+      ],
+      [
+        "radius_y",
+        "smallint",
+        "否",
+        "—",
+        "短半轴（米）"
+      ],
+      [
+        "angle",
+        "smallint",
+        "否",
+        "—",
+        "旋转角（度）"
+      ],
+      [
+        "geom",
+        "geometry(Point,32650)",
+        "否",
+        "—",
+        "中心位置"
+      ],
+      [
+        "revision",
+        "integer",
+        "否",
+        "1",
+        "乐观锁版本"
+      ]
+    ],
+    "constraints": [
+      [
+        "site_peak_cm_check",
+        "CHECK ((peak_cm > 0))"
+      ],
+      [
+        "site_radius_x_check",
+        "CHECK ((radius_x > 0))"
+      ],
+      [
+        "site_radius_y_check",
+        "CHECK ((radius_y > 0))"
+      ],
+      [
+        "site_revision_check",
+        "CHECK ((revision > 0))"
+      ],
+      [
+        "site_pkey",
+        "PRIMARY KEY (id)"
+      ],
+      [
+        "site_name_key",
+        "UNIQUE (name)"
+      ]
+    ]
+  },
+  "flow_cell": {
+    "title": "陆地网格",
+    "cols": [
+      [
+        "id",
+        "integer",
+        "否",
+        "—",
+        "网格编号"
+      ],
+      [
+        "z",
+        "numeric(6,2)",
+        "否",
+        "—",
+        "地表高程（米）"
+      ],
+      [
+        "cover",
+        "smallint",
+        "否",
+        "—",
+        "地类代码"
+      ],
+      [
+        "drain_ratio",
+        "numeric(4,2)",
+        "否",
+        "—",
+        "排水倍率"
+      ],
+      [
+        "shore_m",
+        "real",
+        "否",
+        "—",
+        "岸线长度（米）"
+      ],
+      [
+        "geom",
+        "geometry(MultiPolygon,32650)",
+        "否",
+        "—",
+        "陆地范围"
+      ]
+    ],
+    "constraints": [
+      [
+        "flow_cell_geom_check",
+        "CHECK (((NOT st_isempty(geom)) AND st_isvalid(geom)))"
+      ],
+      [
+        "flow_cell_pkey",
+        "PRIMARY KEY (id)"
+      ]
+    ]
+  },
+  "storm": {
+    "title": "模拟参数",
+    "cols": [
+      [
+        "scenario_id",
+        "smallint",
+        "否",
+        "—",
+        "情景号"
+      ],
+      [
+        "rain",
+        "jsonb",
+        "否",
+        "—",
+        "六段雨量（毫米）"
+      ],
+      [
+        "drain",
+        "numeric",
+        "否",
+        "—",
+        "基准排水能力（毫米每小时）"
+      ],
+      [
+        "revision",
+        "integer",
+        "否",
+        "—",
+        "版本号"
+      ],
+      [
+        "threshold_mm",
+        "integer",
+        "否",
+        "—",
+        "统计下限（毫米）"
+      ]
+    ],
+    "constraints": [
+      [
+        "storm_scenario_id_fkey",
+        "FOREIGN KEY (scenario_id) REFERENCES scenario(id)"
+      ],
+      [
+        "storm_pkey",
+        "PRIMARY KEY (scenario_id)"
+      ]
+    ]
+  },
+  "footprint": {
+    "title": "分时积水范围",
+    "cols": [
+      [
+        "scenario_id",
+        "smallint",
+        "否",
+        "—",
+        "情景号"
+      ],
+      [
+        "minute",
+        "smallint",
+        "否",
+        "—",
+        "时间（分）"
+      ],
+      [
+        "geom",
+        "geometry(Geometry,32650)",
+        "否",
+        "—",
+        "积水并集"
+      ],
+      [
+        "balance",
+        "jsonb",
+        "否",
+        "—",
+        "水量平衡及区数"
+      ],
+      [
+        "depths",
+        "integer[]",
+        "否",
+        "—",
+        "全栅格水深（毫米）"
+      ],
+      [
+        "bands",
+        "jsonb",
+        "否",
+        "'[]'::jsonb",
+        "分级积水面"
+      ]
+    ],
+    "constraints": [
+      [
+        "footprint_minute_fkey",
+        "FOREIGN KEY (minute) REFERENCES hydrograph(minute)"
+      ],
+      [
+        "footprint_scenario_id_fkey",
+        "FOREIGN KEY (scenario_id) REFERENCES storm(scenario_id)"
+      ],
+      [
+        "footprint_pkey",
+        "PRIMARY KEY (scenario_id, minute)"
+      ]
+    ]
+  },
+  "inundation": {
+    "title": "积水网格",
+    "cols": [
+      [
+        "scenario_id",
+        "smallint",
+        "否",
+        "—",
+        "情景号"
+      ],
+      [
+        "minute",
+        "smallint",
+        "否",
+        "—",
+        "时间（分）"
+      ],
+      [
+        "site_id",
+        "integer",
+        "否",
+        "—",
+        "网格编号"
+      ],
+      [
+        "patch",
+        "integer",
+        "否",
+        "—",
+        "连通区号"
+      ],
+      [
+        "depth_cm",
+        "integer",
+        "否",
+        "—",
+        "整厘米水深"
+      ],
+      [
+        "depth_mm",
+        "integer",
+        "否",
+        "—",
+        "毫米水深"
+      ],
+      [
+        "geom",
+        "geometry(MultiPolygon,32650)",
+        "否",
+        "—",
+        "裁剪后网格面"
+      ]
+    ],
+    "constraints": [
+      [
+        "inundation_scenario_id_minute_fkey",
+        "FOREIGN KEY (scenario_id, minute) REFERENCES footprint(scenario_id, minute) ON DELETE CASCADE"
+      ],
+      [
+        "inundation_site_id_fkey1",
+        "FOREIGN KEY (site_id) REFERENCES flow_cell(id)"
+      ],
+      [
+        "inundation_pkey1",
+        "PRIMARY KEY (scenario_id, minute, site_id)"
+      ]
+    ]
+  },
+  "pond": {
+    "title": "积水连通区",
+    "cols": [
+      [
+        "scenario_id",
+        "smallint",
+        "否",
+        "—",
+        "情景号"
+      ],
+      [
+        "minute",
+        "smallint",
+        "否",
+        "—",
+        "时间（分）"
+      ],
+      [
+        "site_id",
+        "integer",
+        "否",
+        "—",
+        "最深格编号"
+      ],
+      [
+        "name",
+        "text",
+        "是",
+        "—",
+        "附近道路名"
+      ],
+      [
+        "depth_cm",
+        "smallint",
+        "是",
+        "—",
+        "整厘米最大深度"
+      ],
+      [
+        "geom",
+        "geometry(MultiPolygon,32650)",
+        "是",
+        "—",
+        "积水范围"
+      ],
+      [
+        "center_pt",
+        "geometry(Point,32650)",
+        "是",
+        "—",
+        "最深格代表点"
+      ],
+      [
+        "depth_mm",
+        "integer",
+        "是",
+        "—",
+        "最大深度（毫米）"
+      ]
+    ],
+    "constraints": [
+      [
+        "pond_scenario_id_minute_fkey",
+        "FOREIGN KEY (scenario_id, minute) REFERENCES footprint(scenario_id, minute) ON DELETE CASCADE"
+      ],
+      [
+        "pond_site_id_fkey",
+        "FOREIGN KEY (site_id) REFERENCES flow_cell(id)"
+      ],
+      [
+        "pond_pkey",
+        "PRIMARY KEY (scenario_id, minute, site_id)"
+      ]
+    ]
+  },
+  "wet_edge": {
+    "title": "受淹道路",
+    "cols": [
+      [
+        "scenario_id",
+        "smallint",
+        "否",
+        "—",
+        "情景号"
+      ],
+      [
+        "minute",
+        "smallint",
+        "否",
+        "—",
+        "时间（分）"
+      ],
+      [
+        "edge_id",
+        "integer",
+        "否",
+        "—",
+        "路网边号"
+      ],
+      [
+        "depth_cm",
+        "integer",
+        "否",
+        "—",
+        "最大整厘米水深"
+      ],
+      [
+        "wet_geom",
+        "geometry(Geometry,32650)",
+        "是",
+        "—",
+        "受淹部分"
+      ]
+    ],
+    "constraints": [
+      [
+        "wet_edge_edge_id_fkey",
+        "FOREIGN KEY (edge_id) REFERENCES edge(id)"
+      ],
+      [
+        "wet_edge_scenario_id_minute_fkey",
+        "FOREIGN KEY (scenario_id, minute) REFERENCES footprint(scenario_id, minute) ON DELETE CASCADE"
+      ],
+      [
+        "wet_edge_pkey",
+        "PRIMARY KEY (scenario_id, minute, edge_id)"
+      ]
+    ]
+  },
+  "impact": {
+    "title": "影响统计",
+    "cols": [
+      [
+        "scenario_id",
+        "smallint",
+        "否",
+        "—",
+        "情景号"
+      ],
+      [
+        "minute",
+        "smallint",
+        "否",
+        "—",
+        "时间（分）"
+      ],
+      [
+        "area",
+        "numeric",
+        "是",
+        "—",
+        "积水面积（平方公里）"
+      ],
+      [
+        "people",
+        "bigint",
+        "是",
+        "—",
+        "影响人口"
+      ],
+      [
+        "km",
+        "numeric",
+        "是",
+        "—",
+        "受淹道路（公里）"
+      ],
+      [
+        "affected",
+        "bigint",
+        "是",
+        "—",
+        "受影响边数"
+      ],
+      [
+        "facilities",
+        "bigint",
+        "是",
+        "—",
+        "学校和医疗点数"
+      ],
+      [
+        "vehicles",
+        "bigint",
+        "是",
+        "—",
+        "受影响车辆"
+      ],
+      [
+        "motor_km",
+        "numeric",
+        "是",
+        "—",
+        "受淹机动车道（公里）"
+      ]
+    ],
+    "constraints": [
+      [
+        "impact_scenario_id_minute_fkey",
+        "FOREIGN KEY (scenario_id, minute) REFERENCES footprint(scenario_id, minute) ON DELETE CASCADE"
+      ],
+      [
+        "impact_pkey",
+        "PRIMARY KEY (scenario_id, minute)"
+      ]
+    ]
+  },
+  "demand": {
+    "title": "50 米格心暴露样本",
+    "cols": [
+      [
+        "id",
+        "integer",
+        "否",
+        "nextval('demand_id_seq'::regclass)",
+        "样本号"
+      ],
+      [
+        "people",
+        "smallint",
+        "否",
+        "—",
+        "模拟人数"
+      ],
+      [
+        "geom",
+        "geometry(Point,32650)",
+        "否",
+        "—",
+        "格心位置"
+      ],
+      [
+        "vehicles",
+        "smallint",
+        "否",
+        "0",
+        "模拟停放车辆数"
+      ]
+    ],
+    "constraints": [
+      [
+        "demand_people_check",
+        "CHECK ((people >= 0))"
+      ],
+      [
+        "demand_vehicles_check",
+        "CHECK ((vehicles >= 0))"
+      ],
+      [
+        "demand_pkey",
+        "PRIMARY KEY (id)"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,233 @@
+[
+  {
+    "km": 0.0,
+    "area": 0.0,
+    "minute": 0,
+    "people": 0,
+    "affected": 0,
+    "motor_km": 0.0,
+    "vehicles": 0,
+    "facilities": 0,
+    "scenario_id": 1
+  },
+  {
+    "km": 0.0,
+    "area": 0.0,
+    "minute": 30,
+    "people": 0,
+    "affected": 0,
+    "motor_km": 0.0,
+    "vehicles": 0,
+    "facilities": 0,
+    "scenario_id": 1
+  },
+  {
+    "km": 0.0,
+    "area": 0.0,
+    "minute": 60,
+    "people": 0,
+    "affected": 0,
+    "motor_km": 0.0,
+    "vehicles": 0,
+    "facilities": 0,
+    "scenario_id": 1
+  },
+  {
+    "km": 1.18,
+    "area": 0.045,
+    "minute": 90,
+    "people": 649,
+    "affected": 105,
+    "motor_km": 0.79,
+    "vehicles": 124,
+    "facilities": 1,
+    "scenario_id": 1
+  },
+  {
+    "km": 1.24,
+    "area": 0.056,
+    "minute": 120,
+    "people": 756,
+    "affected": 112,
+    "motor_km": 0.81,
+    "vehicles": 136,
+    "facilities": 1,
+    "scenario_id": 1
+  },
+  {
+    "km": 0.75,
+    "area": 0.035,
+    "minute": 150,
+    "people": 516,
+    "affected": 65,
+    "motor_km": 0.44,
+    "vehicles": 99,
+    "facilities": 1,
+    "scenario_id": 1
+  },
+  {
+    "km": 0.45,
+    "area": 0.024,
+    "minute": 180,
+    "people": 378,
+    "affected": 54,
+    "motor_km": 0.22,
+    "vehicles": 69,
+    "facilities": 1,
+    "scenario_id": 1
+  },
+  {
+    "km": 0.0,
+    "area": 0.0,
+    "minute": 0,
+    "people": 0,
+    "affected": 0,
+    "motor_km": 0.0,
+    "vehicles": 0,
+    "facilities": 0,
+    "scenario_id": 2
+  },
+  {
+    "km": 0.0,
+    "area": 0.0,
+    "minute": 30,
+    "people": 0,
+    "affected": 0,
+    "motor_km": 0.0,
+    "vehicles": 0,
+    "facilities": 0,
+    "scenario_id": 2
+  },
+  {
+    "km": 8.75,
+    "area": 0.344,
+    "minute": 60,
+    "people": 3815,
+    "affected": 638,
+    "motor_km": 6.58,
+    "vehicles": 699,
+    "facilities": 3,
+    "scenario_id": 2
+  },
+  {
+    "km": 33.23,
+    "area": 1.317,
+    "minute": 90,
+    "people": 14378,
+    "affected": 1740,
+    "motor_km": 25.09,
+    "vehicles": 2837,
+    "facilities": 8,
+    "scenario_id": 2
+  },
+  {
+    "km": 31.03,
+    "area": 1.251,
+    "minute": 120,
+    "people": 13677,
+    "affected": 1552,
+    "motor_km": 23.41,
+    "vehicles": 2656,
+    "facilities": 9,
+    "scenario_id": 2
+  },
+  {
+    "km": 28.8,
+    "area": 1.143,
+    "minute": 150,
+    "people": 12409,
+    "affected": 1484,
+    "motor_km": 21.61,
+    "vehicles": 2395,
+    "facilities": 9,
+    "scenario_id": 2
+  },
+  {
+    "km": 26.95,
+    "area": 1.071,
+    "minute": 180,
+    "people": 11735,
+    "affected": 1395,
+    "motor_km": 20.32,
+    "vehicles": 2257,
+    "facilities": 8,
+    "scenario_id": 2
+  },
+  {
+    "km": 0.0,
+    "area": 0.0,
+    "minute": 0,
+    "people": 0,
+    "affected": 0,
+    "motor_km": 0.0,
+    "vehicles": 0,
+    "facilities": 0,
+    "scenario_id": 3
+  },
+  {
+    "km": 0.0,
+    "area": 0.0,
+    "minute": 30,
+    "people": 36,
+    "affected": 0,
+    "motor_km": 0.0,
+    "vehicles": 0,
+    "facilities": 0,
+    "scenario_id": 3
+  },
+  {
+    "km": 26.51,
+    "area": 1.083,
+    "minute": 60,
+    "people": 11878,
+    "affected": 1463,
+    "motor_km": 19.98,
+    "vehicles": 2344,
+    "facilities": 8,
+    "scenario_id": 3
+  },
+  {
+    "km": 63.94,
+    "area": 2.675,
+    "minute": 90,
+    "people": 29551,
+    "affected": 2888,
+    "motor_km": 48.6,
+    "vehicles": 5897,
+    "facilities": 15,
+    "scenario_id": 3
+  },
+  {
+    "km": 56.31,
+    "area": 2.37,
+    "minute": 120,
+    "people": 25921,
+    "affected": 2485,
+    "motor_km": 43.07,
+    "vehicles": 5089,
+    "facilities": 14,
+    "scenario_id": 3
+  },
+  {
+    "km": 51.08,
+    "area": 2.128,
+    "minute": 150,
+    "people": 23299,
+    "affected": 2251,
+    "motor_km": 39.43,
+    "vehicles": 4526,
+    "facilities": 14,
+    "scenario_id": 3
+  },
+  {
+    "km": 47.54,
+    "area": 1.95,
+    "minute": 180,
+    "people": 21396,
+    "affected": 2077,
+    "motor_km": 36.75,
+    "vehicles": 4133,
+    "facilities": 13,
+    "scenario_id": 3
+  }
+]

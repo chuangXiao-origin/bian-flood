@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>汴安 · 开封市洪涝避险系统</title>
+<link rel="icon" href="brand.svg">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="insights.css">
+<script defer src="vendor/leaflet.js"></script>
+<script defer src="vendor/lucide.js"></script>
+<script defer src="app.js"></script>
+<script defer src="hydrology.js"></script>
+<script defer src="insights.js"></script>
+<script defer src="users.js"></script>
+<script defer src="workflows.js"></script>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="brand.svg"><strong>汴安</strong><b></b><span>开封市洪涝避险系统</span></div>
+  <nav id="nav"></nav>
+  <div class="account">
+    <div class="headright" id="status"></div>
+    <span id="portalName"></span>
+    <button id="logout" data-a="logout" title="退出登录" aria-label="退出登录"><i data-lucide="log-out"></i><span>退出</span></button>
+  </div>
+</header>
+<main>
+ <aside id="side"><div id="panel"></div><div class="sidefoot" id="sidefoot"></div></aside>
+ <section id="stage">
+   <div id="map"></div>
+   <div id="search" class="float"><div class="searchfield"><i data-lucide="search"></i><input id="keyword" aria-label="地图搜索" placeholder="搜索地点、道路或避险点" autocomplete="off"><button id="clear" aria-label="清空搜索" hidden><i data-lucide="x"></i></button></div><div id="results" hidden></div></div>
+   <div class="toptools"><button class="float toolbar" id="layers"><i data-lucide="layers"></i>图层<i data-lucide="chevron-down"></i></button></div>
+   <div id="layermenu" hidden class="float"></div>
+   <div id="maptools"><button id="full" title="全幅地图" aria-label="全幅地图"><i data-lucide="maximize"></i></button><button id="home" title="回到研究区" aria-label="回到研究区"><i data-lucide="locate-fixed"></i></button><button id="zoomin" title="放大" aria-label="放大"><i data-lucide="plus"></i></button><button id="zoomout" title="缩小" aria-label="缩小"><i data-lucide="minus"></i></button></div>
+   <div id="legend" class="float"></div>
+   <section id="timeline" class="float"></section>
+   <div id="hint" hidden></div>
+   <div id="credit"><span id="coord"></span> 情景数据 · 非实测　© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap 贡献者</a> · ODbL · <span title="produced using Copernicus WorldDEM-30 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.">GLO-30</span></div>
+ </section>
+ <section id="lab" hidden></section>
+</main>
+<dialog id="dialog"><div id="dialogbody"></div></dialog>
+<div id="toast" hidden role="status"></div>
+<div id="loading"><img src="brand.svg" alt="">正在加载古城空间数据…</div>
+</body></html>

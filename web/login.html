@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>登录 · 汴安 · 开封市洪涝避险系统</title>
+  <link rel="icon" href="brand.svg">
+  <link rel="stylesheet" href="login.css">
+  <script defer src="vendor/lucide.js"></script>
+  <script defer src="login.js"></script>
+</head>
+<body>
+  <main>
+    <div class="scenery" aria-hidden="true"></div>
+    <section class="identity" aria-label="系统名称">
+      <div class="brand"><img src="brand.svg" alt="">汴安</div>
+      <h1>开封市洪涝避险系统</h1>
+      <p><i data-lucide="map-pin"></i>开封古城片区</p>
+    </section>
+    <form id="loginForm" aria-labelledby="loginTitle" method="post" action="/api/login">
+      <h2 id="loginTitle">账号登录</h2>
+      <p id="loginHint">登录后自动进入用户端或管理端</p>
+      <label for="username">账号</label>
+      <div class="control">
+        <i data-lucide="user-round"></i>
+        <input id="username" name="username" placeholder="请输入账号" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+      </div>
+      <label for="password">密码</label>
+      <div class="control">
+        <i data-lucide="lock-keyhole"></i>
+        <input id="password" type="password" name="password" placeholder="请输入密码" autocomplete="current-password" required>
+        <button id="reveal" type="button" aria-label="显示密码" aria-controls="password"><i data-lucide="eye"></i></button>
+      </div>
+      <div id="confirmField" hidden>
+        <label for="confirmPassword">确认密码</label>
+        <div class="control">
+          <i data-lucide="lock-keyhole"></i>
+          <input id="confirmPassword" type="password" placeholder="请再次输入密码" autocomplete="new-password" disabled required>
+        </div>
+      </div>
+      <div class="options">
+        <label><input id="remember" type="checkbox">记住账号</label>
+        <span id="loginError" role="alert"></span>
+      </div>
+      <button type="submit" id="login"><span>登录系统</span><i data-lucide="arrow-right"></i></button>
+      <div class="switchMode"><span>还没有账号？</span><button type="button" id="switchMode">注册账号</button></div>
+    </form>
+    <footer>仅供教学推演，请勿用于实际避险。</footer>
+  </main>
+</body>
+</html>

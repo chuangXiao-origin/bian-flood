@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 850" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="lake" x2="0" y2="1">
+   <stop stop-color="#f6fbfc"/><stop offset=".36" stop-color="#cee9f5"/><stop offset="1" stop-color="#acd7ed"/>
+  </linearGradient>
+  <linearGradient id="fade">
+   <stop stop-color="white"/><stop offset=".46" stop-color="white"/><stop offset=".75"/><stop offset="1"/>
+  </linearGradient>
+  <linearGradient id="reflect" x2="0" y2="1">
+   <stop stop-color="#999"/><stop offset=".65" stop-color="#292929"/><stop offset="1"/>
+  </linearGradient>
+  <linearGradient id="tiles" x2="0" y2="1">
+   <stop stop-color="#205385"/><stop offset=".8" stop-color="#4282b2"/><stop offset="1" stop-color="#1e588b"/>
+  </linearGradient>
+  <linearGradient id="wall" x2=".1" y2="1">
+   <stop stop-color="#4986b5"/><stop offset="1" stop-color="#98c3dd"/>
+  </linearGradient>
+  <mask id="mist"><path fill="url(#fade)" d="M0 0h1600v850H0z"/></mask>
+  <mask id="mirror" maskUnits="userSpaceOnUse" x="0" y="638" width="1600" height="220">
+   <path fill="url(#reflect)" d="M0 638h1600v212H0z"/>
+   <path stroke="black" fill="none" stroke-width="3" d="M13 654h55m80 0h80m10 8h200m86 5h156m-651 7h283m-104 8h203m-68 13h195m-65 15h150m59 0h162M0 708h270m-197 8h383m-230 17h201m-209 14h130m40 22h102"/>
+  </mask>
+  <pattern id="lattice" patternUnits="userSpaceOnUse" width="27" height="36">
+   <path fill="#356b97" d="M0 0h27v36H0z"/>
+   <path fill="#9ecbe1" d="M4 5h18v21H4z"/>
+   <path stroke="#376896" stroke-width="2" d="M10 4v23m6-23v23M2 11h22M2 20h22"/>
+   <path stroke="#193d64" stroke-width="4" d="M1 0v36"/>
+  </pattern>
+  <pattern id="bricks" patternUnits="userSpaceOnUse" width="32" height="12">
+   <path d="M0 0h32M0 6h32M5 0v6m16 0v6" stroke="#c0e2ff" opacity=".45" fill="none"/>
+  </pattern>
+  <pattern id="rail" patternUnits="userSpaceOnUse" width="18" height="14">
+   <path d="M0 3h18M0 12h18M1 0v14m5-11v9m7-9v9" stroke="#d2ebf7" stroke-width="2"/>
+  </pattern>
+  <pattern id="tilesLines" patternUnits="userSpaceOnUse" width="5" height="50">
+   <path d="M0 0v50" stroke="#b8ddf5" opacity=".58"/>
+  </pattern>
+  <g id="eave">
+   <path id="ridge" d="M-121-11Q-80 0-54-35H54Q80 0 121-11Q109 1 89 2H-89Q-109 1-121-11Z"/>
+   <use xlink:href="#ridge" fill="url(#tiles)"/>
+   <use xlink:href="#ridge" fill="url(#tilesLines)"/>
+   <path d="M-119-11Q-91 7-48-32M119-11Q91 7 48-32M-104-6Q0 4 104-6" fill="none" stroke="#d5f1ff" stroke-width="1.6"/>
+   <path d="M-126-18Q-119-6-92-8M126-18Q119-6 92-8M-69-43Q-66-34-55-35H55Q66-34 69-43M-120-10Q-112 1-81 2H81Q112 1 120-10" stroke="#1c507d" stroke-width="4" fill="none"/>
+   <path d="M-98 3H98L83 10H-83Z" fill="#143f65"/>
+   <path d="M-88 6h176" stroke-dasharray="5 4" stroke-width="3" stroke="#6095b8"/>
+   <path d="M-112-4v11m224-11v11" stroke="#326694"/>
+   <g fill="#f3ae67"><circle cx="-112" cy="7" r="2.6"/><circle cx="112" cy="7" r="2.6"/></g>
+  </g>
+  <g id="level">
+   <rect x="-81" width="162" height="36" fill="url(#lattice)"/>
+   <path d="M-92 33H92" stroke="#134574" stroke-width="6"/>
+   <rect x="-90" y="16" width="180" height="14" fill="url(#rail)"/>
+   <use xlink:href="#eave"/>
+  </g>
+  <g id="tower">
+   <path fill="#1d507d" d="M-123 0h246v75h-246z"/>
+   <rect x="-113" width="226" y="5" height="57" fill="url(#lattice)"/>
+   <path d="M-94 32H94" stroke-width="6" stroke="#173d5d"/>
+   <use xlink:href="#eave" transform="scale(1.32 1.08)"/>
+   <use xlink:href="#level" transform="translate(0 -43) scale(1.1 1.08)"/>
+   <use xlink:href="#level" transform="translate(0 -85) scale(.91 1.04)"/>
+   <path d="M-38-118H38M-46-123H46" stroke="#1b4975" stroke-width="4"/>
+   <path d="M-62-132l5 4 8-2-3 9H-60zm124 0-5 4-8-2 3 9h8z" fill="#1b4975"/>
+   <path d="M-147 51h294m-304 8h314" stroke="#295781" stroke-width="7"/>
+   <path d="M-150 47h300" stroke="#d5edf7" stroke-width="4"/>
+   <rect x="-141" width="282" y="32" height="14" fill="url(#rail)"/>
+   <path id="wallshape" d="M-146 62H146L160 144H-160z"/>
+   <use xlink:href="#wallshape" fill="url(#wall)"/><use xlink:href="#wallshape" fill="url(#bricks)"/>
+   <path d="M-146 62h30l-12 81h-32zM146 62h-30l12 81h32z" fill="#3a6f9f"/>
+   <path id="gate" d="M-28 142v-29a28 28 0 0 1 56 0v29" stroke="#c4e4f1" stroke-width="4" fill="#1b4975"/>
+   <use xlink:href="#gate" transform="translate(-79 36) scale(.74)"/>
+   <use xlink:href="#gate" transform="translate(79 36) scale(.74)"/>
+   <path d="M-165 141h330" stroke-width="5" stroke="#2c618d"/>
+  </g>
+  <g id="trees" fill="currentColor">
+   <path d="M0 2v-12q-5-16 10-15 2-14 16-9 6-21 24-17 18 1 17 21 12-1 16 9 4-16 19-12 9-20 27-8 10-25 27-12 17 5 12 21 19 0 19 17 10-6 20 15z"/>
+   <path d="M47 1l5-72 5 72m81 0 3-66 5 66m-54 0 3-46 4 46"/>
+  </g>
+  <g id="village" fill="currentColor">
+   <path d="M0 0v-12h46v12m-52-18q6 5 15-3h28q7 8 15 3l-5 6H-1zm68 20v-22h57V2m-68-27q15 4 22-7h25q10 11 24 7l-7 6H61Z"/>
+   <use xlink:href="#trees" transform="translate(19 2) scale(.53)"/>
+  </g>
+  <g id="tier" fill="currentColor">
+   <path d="M-16 0v7h32V0L31-5q-12 1-19-4h-24q-7 5-19 4z"/>
+   <path d="M-8 0v7M0 0v7M8 0v7" stroke="white" stroke-width="1.7" opacity=".65"/>
+  </g>
+  <g id="pagoda">
+   <path d="M-5-183l5-27 5 27 11 6h-32z" fill="currentColor"/>
+   <use xlink:href="#tier" transform="translate(0 -172) scale(.58 1)"/>
+   <use xlink:href="#tier" transform="translate(0 -159) scale(.62 1)"/>
+   <use xlink:href="#tier" transform="translate(0 -146) scale(.65 1)"/>
+   <use xlink:href="#tier" transform="translate(0 -133) scale(.68 1)"/>
+   <use xlink:href="#tier" transform="translate(0 -120) scale(.71 1)"/>
+   <use xlink:href="#tier" transform="translate(0 -107) scale(.74 1)"/>
+   <use xlink:href="#tier" transform="translate(0 -94) scale(.78 1)"/>
+   <use xlink:href="#tier" transform="translate(0 -81) scale(.81 1)"/>
+   <use xlink:href="#tier" transform="translate(0 -68) scale(.85 1)"/>
+   <use xlink:href="#tier" transform="translate(0 -55) scale(.89 1)"/>
+   <use xlink:href="#tier" transform="translate(0 -42) scale(.93 1)"/>
+   <use xlink:href="#tier" transform="translate(0 -29) scale(.96 1)"/>
+   <use xlink:href="#tier" transform="translate(0 -16)"/>
+   <path fill="currentColor" d="M-18-10h36v12h-36z"/>
+  </g>
+  <path id="bird" fill="#376d94" d="M0 0q9-1 16 5 6-9 16-10Q19 1 17 9 10 2 0 0"/>
+  <g id="bridge">
+   <path fill="#7aaac7" stroke="#4b87b0" stroke-width="2" d="M0 0v-24Q235-120 470-24v24h-19a26 26 0 0 0-52 0h-14a35 35 0 0 0-70 0h-23a57 57 0 0 0-114 0h-23a35 35 0 0 0-70 0H71a26 26 0 0 0-52 0z"/>
+   <path d="M0-25Q235-121 470-25" fill="none" stroke="#386f9c" stroke-width="5"/>
+   <path d="M0-35Q235-131 470-35" fill="none" stroke="#578db2" stroke-width="3"/>
+   <path d="M0-32Q235-128 470-32" fill="none" stroke="#578db2" stroke-width="15" stroke-dasharray="3 14"/>
+   <path d="M14 0a31 31 0 0 1 62 0m4 0a40 40 0 0 1 80 0m13 0a62 62 0 0 1 124 0m13 0a40 40 0 0 1 80 0m4 0a31 31 0 0 1 62 0" stroke="#e5f5ff" stroke-width="2" fill="none"/>
+  </g>
+  <g id="town">
+   <g color="#a4cadf">
+    <use xlink:href="#village" transform="translate(354 594) scale(1.4)"/>
+    <use xlink:href="#village" transform="translate(523 596)"/>
+    <use xlink:href="#village" transform="translate(668 594) scale(1.5)"/>
+    <use xlink:href="#village" transform="translate(850 594) scale(1.8)"/>
+   </g>
+   <use xlink:href="#pagoda" transform="translate(773 582) scale(.88)" color="#7baac8"/>
+   <g color="#8cbad5">
+    <use xlink:href="#trees" transform="translate(416 607) scale(1.2 .8)"/>
+    <use xlink:href="#trees" transform="translate(620 607) scale(1.1 .8)"/>
+    <use xlink:href="#trees" transform="translate(813 607) scale(1.4 1.3)"/>
+   </g>
+   <path d="M0 595h1100v32H0" fill="#cfe7f3"/>
+   <use xlink:href="#bridge" transform="translate(470 639)"/>
+   <use xlink:href="#village" transform="translate(-70 604) scale(2.5)" color="#548fb7"/>
+   <use xlink:href="#trees" transform="translate(-61 613) scale(1.5 2.1)" color="#568fb6"/>
+   <use xlink:href="#trees" transform="translate(362 619) scale(1.1)" color="#5f99be"/>
+   <use xlink:href="#tower" transform="translate(324 484)"/>
+   <use xlink:href="#trees" transform="translate(19 630) scale(1.1 1.1)" color="#306895"/>
+   <use xlink:href="#trees" transform="translate(414 630) scale(.61 .77)" color="#427ea9"/>
+   <path d="M0 622h153l58 4h122l77-4h94l29 6 51 4-73 6H0z" fill="#2a618c"/>
+   <path d="M0 636h440l101-1-17 4H0" fill="#6da7c9"/>
+  </g>
+  <g id="ripples" fill="none" stroke-linecap="round" stroke-width="1.6" stroke="currentColor">
+   <path d="M0 0h47m15 0h37m53 0h122M20 8h170m21 0h28m51 0h90M101 22h47m7 0h17m27-4h112M8 31h171m48 0h16m9 0h25m41 8h45m7 0h15m-231 5h59"/>
+  </g>
+ </defs>
+ <g fill="white" opacity=".7">
+  <path d="M326 413q136-9 240-7 80 2 157 7l-173-1-98 5zm179 17q89-7 182-3l130 3-184 1z"/>
+  <path d="M-5 314q54-24 103-5l93 4-148 4 190 6H-5zM690 224q120-9 185-29 68 20 180 12l-182 15z"/>
+  <path d="M473 490q93-12 167-6 145-20 283-2l128 7-392 1z"/>
+ </g>
+ <use xlink:href="#bird" transform="translate(701 310) rotate(9) scale(.98)"/>
+ <use xlink:href="#bird" transform="translate(660 287) rotate(-8) scale(.7)"/>
+ <use xlink:href="#bird" transform="translate(738 290) rotate(-12) scale(.6)"/>
+ <use xlink:href="#bird" transform="translate(542 357) rotate(5) scale(.55)"/>
+ <use xlink:href="#bird" transform="translate(519 343) rotate(-8) scale(.39)"/>
+ <path fill="url(#lake)" d="M0 599h1600v251H0z"/>
+ <g mask="url(#mist)">
+  <use xlink:href="#town"/>
+  <g mask="url(#mirror)"><use xlink:href="#town" transform="translate(0 1086.3) scale(1 -.7)"/></g>
+ </g>
+ <g color="#fff" opacity=".77">
+  <use xlink:href="#ripples" transform="translate(10 639) scale(1.8 .7)"/>
+  <use xlink:href="#ripples" transform="translate(280 678)"/>
+  <use xlink:href="#ripples" transform="translate(0 731) scale(1.2)"/>
+  <use xlink:href="#ripples" transform="translate(743 641) scale(.9 .55)"/>
+  <use xlink:href="#ripples" transform="translate(1216 680)"/>
+ </g>
+ <g color="#8bc0dc" opacity=".66">
+  <use xlink:href="#ripples" transform="translate(430 731) scale(1.4 .8)"/>
+  <use xlink:href="#ripples" transform="translate(-165 800) scale(1.25)"/>
+  <use xlink:href="#ripples" transform="translate(994 791) scale(2)"/>
+ </g>
+ <g stroke="#fff0cf" stroke-width="3" stroke-linecap="round">
+  <path d="M541 649h119m-85 5h113m-149 11h75m-47 8h74m-55 17h88m-58 10h28m-76 9h63m-26 16h36"/>
+ </g>
+</svg>
