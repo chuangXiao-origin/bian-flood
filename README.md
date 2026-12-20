@@ -2,11 +2,22 @@
 
 本地空间数据库课程设计，研究窗口约 20.16 km²。**仅供课堂推演**。道路、水系和地名来自 OpenStreetMap，洪涝、人口和场所容量均为模拟。请勿用于真实预警、避险导航或应急调度。
 
-本版支持本机账号登录、全片区网格汇流、分时雨量和排水参数调整、任意陆地网格水深查询、积水深度排行、地形筛查、灾情对比、车辆暴露、车型限宽、停车后步行和联合覆盖。演示步骤见 [答辩演示与常见问题](docs/答辩演示与常见问题.md)，估算方法见 [数据说明](data/SOURCES.md)。另附 [全片区推演 GeoPackage](GIS/全片区积水推演.gpkg)，可在 QGIS 中复核默认情景的高程、排水能力与水深。原报告、PDF、答辩 PPT 和旧版 QGIS 工程保留原版快照，其中的数字与新版网页可能不同。用 QGIS 打开 [离线工程](GIS/汴安_开封古城.qgz) 可独立核对 12 个图层，请保留旁边的 Kaifeng.gpkg。
+本版支持本机账号登录、全片区网格汇流、分时雨量和排水参数调整、任意陆地网格水深查询、积水深度排行、地形筛查、灾情对比、车辆暴露、车型限宽、停车后步行和联合覆盖。演示步骤见 [答辩演示与常见问题](docs/答辩演示与常见问题.md)，估算方法见 [数据说明](data/SOURCES.md)。
+
+## 获取项目
+
+仓库公开，无需登录 GitHub 即可克隆代码、建库脚本和教学数据。
+
+```sh
+git clone https://github.com/chuangXiao-origin/bian-flood.git
+cd bian-flood
+```
+
+首次运行请先查看[环境与复现](#环境与复现)。GIS 成品、报告附件、历史截图及本机运行目录未包含在仓库中。
 
 ## 临时公网演示
 
-GitHub 私有仓库保存代码、建库脚本和教学数据。GIS 成品、报告附件、历史截图及本机运行目录另存于原电脑。完整应用由本机 Python 和 PostgreSQL 提供，临时地址使用 [Cloudflare Quick Tunnel](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/)。
+完整应用由本机 Python 和 PostgreSQL 提供，临时地址使用 [Cloudflare Quick Tunnel](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/)。
 
 1. 先按下方说明配置本机数据库环境，再安装 cloudflared，并执行 `python -m pip install -r requirements-public.txt`。
 2. 双击 **启动公网演示.cmd** 或执行 `python public_demo.py`。等待隧道连接后，使用窗口中的 HTTPS 地址，也可以从 `.runtime/public/url.txt` 读取。每次重新启动都会申请新地址。已在运行时无需重复启动。
