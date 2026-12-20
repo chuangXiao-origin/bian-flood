@@ -16,5 +16,6 @@ docs/figures/
 docs/screens/
 docs/*.docx
 docs/*.pptx
+/*.pptx
 docs/*.pdf
 docs/*验收.txt

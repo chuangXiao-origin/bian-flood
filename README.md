@@ -64,14 +64,19 @@ python launch.py
 
 ### 在已有 PostgreSQL 实例恢复
 
-选择一个**全新的空白库**，确保已安装上述扩展包且连接用户可创建扩展和模式。用 UTF-8 SQL 客户端一次完整执行 [完整建库_含数据.sql](sql/完整建库_含数据.sql)，再执行 [06_demo.sql](sql/06_demo.sql)。第一份脚本已含五份 JSON，采用单事务，不会删除已有模式。无需再执行其他建表脚本。可使用以下 psql 示例，连接参数自行选择。
+选择一个**全新的空白库**，确保已安装上述扩展包且连接用户可创建扩展和模式。用 UTF-8 SQL 客户端一次完整执行 [完整建库_含数据.sql](sql/完整建库_含数据.sql)。该脚本已包含 data 目录中的七份 JSON，采用单事务，不会删除已有模式。默认建库后即可运行当前系统。
+
+如需还原 2026 年 12 月 20 日的本机教学数据，请在默认建库后、开始维护数据前执行一次 [本机教学数据补充.sql](sql/本机教学数据补充.sql)。它补入旧模型的 12 个积水点、216 条历史积水面及一次降雨参数修订记录，并刷新历史视图。现行推演不依赖旧模型。补充脚本不含注册账号、数据库凭据或公网演示库数据。
+
+以下命令还原教学数据后执行 [06_demo.sql](sql/06_demo.sql) 中的演示查询。仅需默认数据时可跳过第二条命令。
 
 ~~~powershell
 psql -X -v ON_ERROR_STOP=1 -d bian_course -f sql/完整建库_含数据.sql
+psql -X -v ON_ERROR_STOP=1 -d bian_course -f sql/本机教学数据补充.sql
 psql -X -v ON_ERROR_STOP=1 -d bian_course -f sql/06_demo.sql
 ~~~
 
-若希望应用连接此空白专用库，可设置 BIAN_DSN（libpq 连接串，例如 host=127.0.0.1 port=5432 dbname=bian_course user=course），通过本机凭据配置完成认证后执行 python server.py。若该库尚未初始化，应用会按 01 至 04、07 至 13 自动导入，已有项目启动时会增量应用缺少的迁移。BIAN_DSN 模式不会管理服务器进程，也不支持快捷 SQL 控制台。仅在自己的专用课程库中使用，勿连接业务数据库。进入新 SQL 会话后先运行 SET search_path=flood,public。
+若希望应用连接此空白专用库，可设置 BIAN_DSN（libpq 连接串，例如 host=127.0.0.1 port=5432 dbname=bian_course user=course），通过本机凭据配置完成认证后执行 python server.py。若该库尚未初始化，应用会按 01 至 04、07 至 14 自动导入，已有项目启动时会增量应用缺少的迁移。BIAN_DSN 模式不会管理服务器进程，也不支持快捷 SQL 控制台。仅在自己的专用课程库中使用，勿连接业务数据库。进入新 SQL 会话后先运行 SET search_path=flood,public。
 
 ## 验收和重跑
 
